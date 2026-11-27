@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wisata Religi | Masjid Tiban Turen</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --green:#304b3b;--dark:#1e3026;--gold:#bd9c66;
+ --cream:#f7f5ef;--white:#fff;--gray:#777d76;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:#303730}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+nav{
+ height:78px;padding:0 8%;display:flex;align-items:center;
+ justify-content:space-between;background:var(--cream);
+ position:sticky;top:0;z-index:100;border-bottom:1px solid #e8e5dc
+}
+.logo{font-size:23px;font-weight:700;color:var(--green)}
+.logo span{color:var(--gold)}
+.navlinks{display:flex;gap:27px;font-size:12px}
+.navlinks a:hover{color:var(--gold)}
+.navbutton{background:var(--green);color:white;padding:13px 20px;font-size:11px}
+.menu{display:none;background:none;border:0;font-size:24px}
+.hero{
+ min-height:640px;display:flex;align-items:center;padding:80px 10%;
+ background:linear-gradient(90deg,#172c23d9,#172c2340),
+ url('https://pspbsi.unikama.ac.id/wp-content/uploads/sites/41/2024/11/Mezquita-de-Tiban-Java-Occidental%F0%9F%87%AC%F0%9F%87%A6.jpg') center/cover;
+ color:white
+}
+.hero-content{max-width:680px}
+.eyebrow{font-size:10px;letter-spacing:4px;color:#e2c58f}
+h1{font:600 clamp(44px,6vw,76px)/1.12 'Playfair Display',serif;margin:25px 0}
+.hero p{max-width:500px;font-size:13px;line-height:2;color:#e7e9e4}
+.actions{display:flex;gap:13px;margin-top:30px;flex-wrap:wrap}
+.btn{padding:15px 24px;font-size:11px;border:1px solid white;color:white}
+.btn.gold{background:var(--gold);border-color:var(--gold)}
+section{padding:85px 9%}
+.heading{margin-bottom:35px}
+.kicker{font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+h2{font:600 38px 'Playfair Display',serif;color:var(--green);margin-top:12px}
+.subtitle{font-size:13px;color:var(--gray);line-height:1.9;max-width:550px;margin-top:13px}
+.quick{
+ width:84%;margin:-35px auto 0;position:relative;background:white;
+ display:grid;grid-template-columns:repeat(4,1fr);
+ padding:25px;box-shadow:0 10px 35px #233c2d12
+}
+.quick-item{text-align:center;border-right:1px solid #eee;padding:8px}
+.quick-item:last-child{border:0}
+.quick strong{display:block;font:600 22px 'Playfair Display';color:var(--green)}
+.quick span{font-size:10px;color:var(--gray)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about img{width:100%;height:450px;object-fit:cover}
+.about p{font-size:13px;color:var(--gray);line-height:2;margin-top:18px}
+.readmore{display:inline-block;margin-top:24px;color:var(--green);font-size:12px;border-bottom:1px solid var(--gold);padding-bottom:5px}
+.timeline{background:#eaece5}
+.timeline-list{margin-top:40px;max-width:750px}
+.timeline-item{display:grid;grid-template-columns:100px 1fr;gap:25px;padding:25px 0;border-bottom:1px solid #d3d8cf}
+.timeline-year{font:600 24px 'Playfair Display';color:var(--gold)}
+.timeline-item h3{font:600 20px 'Playfair Display';color:var(--green)}
+.timeline-item p{font-size:12px;color:var(--gray);line-height:1.8;margin-top:9px}
+.highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.highlight{background:white;padding:30px 25px;transition:.3s}
+.highlight:hover{transform:translateY(-5px);box-shadow:0 10px 30px #263b2910}
+.highlight .symbol{font-size:30px;color:var(--gold)}
+.highlight h3{font:600 21px 'Playfair Display';margin:18px 0 10px;color:var(--green)}
+.highlight p{font-size:12px;line-height:1.9;color:var(--gray)}
+.gallery{background:#263d30;color:white}
+.gallery h2{color:white}
+.gallery .subtitle{color:#c4cec4}
+.gallery-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:210px 210px;gap:12px}
+.gallery-grid img{width:100%;height:100%;object-fit:cover;cursor:pointer;transition:.3s}
+.gallery-grid img:hover{opacity:.8}
+.gallery-grid img:first-child{grid-row:span 2}
+.gallery-grid img:nth-child(4){grid-column:2/4}
+.visitor-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.info-card{background:white;padding:28px;display:flex;gap:18px;align-items:flex-start}
+.info-icon{font-size:26px;color:var(--gold)}
+.info-card h3{font:600 19px 'Playfair Display';color:var(--green);margin-bottom:9px}
+.info-card p{font-size:12px;line-height:1.8;color:var(--gray)}
+.info-card strong{color:var(--green)}
+.map-section{background:#eaece5}
+.mapbox{height:330px;background:#d8dfd5;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px}
+.map-inner{max-width:400px}
+.map-inner .pin{font-size:42px}
+.map-inner h3{font:600 25px 'Playfair Display';color:var(--green);margin:10px}
+.map-inner p{font-size:12px;color:var(--gray);line-height:1.8}
+.map-inner a{display:inline-block;margin-top:15px;background:var(--green);color:white;padding:13px 22px;font-size:11px}
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.guide-grid img{width:100%;height:350px;object-fit:cover}
+.guide-content p{font-size:13px;color:var(--gray);line-height:2;margin-top:15px}
+.checklist{margin-top:20px}
+.checklist div{font-size:12px;padding:12px 0;border-bottom:1px solid #e6e3dc}
+.checklist span{color:var(--gold);margin-right:12px}
+.testimonial{background:#304b3b;color:white;text-align:center;padding:75px 15%}
+.testimonial h2{color:white}
+.quote{font:italic 23px/1.7 'Playfair Display';margin:25px auto;max-width:700px}
+.testimonial small{color:#dfc28d;font-size:11px}
+.faq-item{border-bottom:1px solid #ddd;padding:20px 0}
+.faq-question{display:flex;justify-content:space-between;gap:15px;font-size:14px;font-weight:600;color:var(--green);cursor:pointer}
+.faq-answer{display:none;color:var(--gray);font-size:12px;line-height:1.9;padding-top:15px}
+.faq-item.active .faq-answer{display:block}
+.faq-item.active .plus{transform:rotate(45deg)}
+.plus{font-size:20px;transition:.2s}
+.contact{background:#eaece5;text-align:center}
+.contact p{font-size:13px;color:var(--gray);margin:15px auto 25px;line-height:1.8}
+.contact .btn{display:inline-block;background:var(--green);border-color:var(--green)}
+footer{background:#1e3026;color:white;padding:55px 9% 25px}
+.footer-row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer p{font-size:11px;line-height:2;color:#c1c9c0;margin-top:12px}
+footer h4{font-size:13px;margin-bottom:12px}
+.copyright{border-top:1px solid #ffffff25;margin-top:35px;padding-top:20px;font-size:10px;color:#b4bdb4}
+.lightbox{display:none;position:fixed;inset:0;background:#000e;z-index:200;align-items:center;justify-content:center;padding:20px}
+.lightbox.show{display:flex}
+.lightbox img{max-width:90%;max-height:85vh;object-fit:contain}
+.lightbox button{position:absolute;right:30px;top:20px;background:none;color:white;border:0;font-size:35px}
+@media(max-width:800px){
+ nav{padding:0 5%}
+ .navlinks{display:none;position:absolute;top:78px;left:0;background:var(--cream);width:100%;padding:25px;flex-direction:column}
+ .navlinks.open{display:flex}
+ .menu{display:block}.navbutton{display:none}
+ .about,.guide-grid{grid-template-columns:1fr}
+ .highlights{grid-template-columns:repeat(2,1fr)}
+ .quick{width:92%}
+}
+@media(max-width:550px){
+ section{padding:60px 6%}
+ .hero{min-height:540px;padding:60px 7%}
+ .quick{grid-template-columns:repeat(2,1fr);gap:15px}
+ .quick-item:nth-child(2){border:0}
+ .highlights,.visitor-grid{grid-template-columns:1fr}
+ .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:180px 150px 150px}
+ .gallery-grid img:first-child{grid-row:span 2}
+ .gallery-grid img:nth-child(4){grid-column:1/3}
+ .timeline-item{grid-template-columns:70px 1fr;gap:10px}
+ .testimonial{padding:60px 7%}
+ h2{font-size:32px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+ <a class="logo" href="#home">Wisata<span>Malang.</span></a>
+ <div class="navlinks" id="navlinks">
+  <a href="#home">Beranda</a>
+  <a href="#about">Tentang</a>
+  <a href="#sejarah">Sejarah</a>
+  <a href="#gallery">Galeri</a>
+  <a href="#informasi">Informasi</a>
+  <a href="#faq">FAQ</a>
+ </div>
+ <a href="#informasi" class="navbutton">Informasi Wisata ↗</a>
+ <button class="menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+</nav>
+
+<header class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">Religious Tourism · Heritage · Culture</div>
+  <h1>Mengenal Sejarah Masjid Tiban Turen, Menemukan Makna Perjalanan.</h1>
+  <p>Selamat datang di Masjid Tiban Turen, destinasi wisata religi dan sejarah yang menyimpan kisah perjalanan masa lalu serta warisan budaya.</p>
+  <div class="actions">
+   <a href="#about" class="btn gold">Jelajahi Destinasi ↗</a>
+   <a href="#gallery" class="btn">Lihat Galeri</a>
+  </div>
+ </div>
+</header>
+
+<div class="quick">
+ <div class="quick-item"><strong>01</strong><span>Destinasi Utama</span></div>
+ <div class="quick-item"><strong>Heritage</strong><span>Nilai Sejarah</span></div>
+ <div class="quick-item"><strong>Budaya</strong><span>Warisan Lokal</span></div>
+ <div class="quick-item"><strong>Malang</strong><span>Lokasi</span></div>
+</div>
+
+<section id="about">
+ <div class="about">
+  <img src="https://tebuireng.online/wp-content/uploads/2019/01/depan-kerabat-e1478187799931.jpg" alt="Arsitektur destinasi">
+  <div>
+   <div class="kicker">Discover the destination</div>
+   <h2>Tentang Masjid Tiban Turen</h2>
+   <p>Masjid Tiban Turen merupakan salah satu destinasi wisata religi yang terkenal di Kabupaten Malang, Jawa Timur. Masjid ini dikenal karena bangunannya yang megah, memiliki banyak ornamen berwarna biru dan putih, serta desain arsitektur yang unik dan menarik perhatian pengunjung.</p>
+   <p>Selain menjadi tempat ibadah umat Islam, Masjid Tiban juga menjadi tujuan wisata bagi masyarakat yang ingin menikmati keindahan arsitektur Islam, berwisata religi, dan mengenal salah satu bangunan ikonik di wilayah Turen.</p>
+   <a href="#sejarah" class="readmore">Pelajari Sejarah ↗</a>
+  </div>
+ </div>
+</section>
+
+<section class="timeline" id="sejarah">
+ <div class="heading">
+  <div class="kicker">Historical Journey</div>
+  <h2>Jejak Perjalanan Sejarah</h2>
+  <p class="subtitle">Kisah sejarah Masjid Tiban Turen disajikan melalui garis waktu agar lebih mudah dipahami.</p>
+ </div>
+ <div class="timeline-list">
+  <div class="timeline-item">
+   <div class="timeline-year">01</div>
+   <div><h3>Awal Perjalanan</h3><p>Awal mula Masjid Tiban Turen berawal dari rumah KH. Ahmad Bahru Mafdlaluddin Shaleh di Desa Sananrejo, Kecamatan Turen, Kabupaten Malang. Sekitar tahun 1963, beliau mulai merintis kegiatan pendidikan agama dengan mushala sederhana sebagai tempat salat dan mengaji Al-Qur'an. Seiring bertambahnya santri, tempat tersebut berkembang menjadi pondok pesantren. Pada tahun 1978, pesantren mulai berdiri secara resmi dan pembangunan fisiknya dilakukan secara bertahap. Pembangunan kemudian berkembang lebih intensif sejak akhir 1998 hingga 1999, dengan melibatkan para santri dan jamaah. Dari proses panjang inilah lahir kompleks pesantren yang kini dikenal masyarakat sebagai Masjid Tiban Turen. </p></div>
+  </div>
+  <div class="timeline-item">
+   <div class="timeline-year">02</div>
+   <div><h3>Perkembangan Sejarah</h3><p>Seiring berjalannya waktu, Masjid Tiban Turen berkembang dari kompleks pondok pesantren menjadi salah satu tujuan wisata religi terkenal di Kabupaten Malang. Keunikan arsitektur dan kemegahan bangunannya menarik pengunjung dari berbagai daerah. Perkembangan ini juga membawa pengaruh positif bagi masyarakat sekitar, terutama dalam bidang ekonomi. Banyak warga membuka usaha seperti warung makan, toko oleh-oleh, penginapan, jasa parkir, dan transportasi. Selain itu, keberadaan masjid turut memperkenalkan Desa Sananrejo sebagai kawasan wisata religi serta mendorong kegiatan sosial dan ekonomi masyarakat setempat. </p></div>
+  </div>
+  <div class="timeline-item">
+   <div class="timeline-year">03</div>
+   <div><h3>Warisan Budaya</h3><p>Masjid Tiban Turen menjadi salah satu identitas budaya dan religi masyarakat Desa Sananrejo. Keunikan arsitektur, nilai keislaman, serta sejarah pembangunannya mencerminkan semangat gotong royong, ketekunan, dan kebersamaan. Keberadaannya juga menjadi warisan yang perlu dijaga agar nilai sejarah, budaya, dan spiritualnya tetap dikenal oleh generasi mendatang.</p></div>
+  </div>
+  <div class="timeline-item">
+   <div class="timeline-year">04</div>
+   <div><h3>Destinasi Wisata</h3><p>Masjid Tiban Turen diperkenalkan sebagai salah satu destinasi wisata religi unggulan di Kabupaten Malang. Keindahan arsitektur yang megah, ornamen khas, serta suasana religius menjadikannya daya tarik bagi wisatawan dari berbagai daerah. Pengunjung dapat beribadah, mengenal sejarah pembangunan masjid, dan menikmati keunikan bangunannya. Keberadaan masjid ini juga turut memperkenalkan Desa Sananrejo sebagai kawasan wisata religi yang dikenal luas.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="daya-tarik">
+ <div class="heading">
+  <div class="kicker">Explore the experience</div>
+  <h2>Daya Tarik Destinasi</h2>
+  <p class="subtitle">Beberapa hal menarik yang dapat menjadi bagian dari pengalaman kunjungan.</p>
+ </div>
+ <div class="highlights">
+  <div class="highlight"><div class="symbol">✧</div><h3>Nilai Sejarah</h3><p>Mengenal kisah tokoh dan peristiwa yang berkaitan dengan perjalanan masa lalu.</p></div>
+  <div class="highlight"><div class="symbol">⌂</div><h3>Arsitektur</h3><p>Mengamati bentuk bangunan, ornamen, dan karakter arsitektur kawasan.</p></div>
+  <div class="highlight"><div class="symbol">❋</div><h3>Tradisi Lokal</h3><p>Mengenal tradisi dan kebudayaan masyarakat yang berkembang di sekitarnya.</p></div>
+  <div class="highlight"><div class="symbol">◈</div><h3>Wisata Edukasi</h3><p>Menjadi sarana pembelajaran mengenai sejarah dan peninggalan budaya.</p></div>
+  <div class="highlight"><div class="symbol">◎</div><h3>Suasana Kawasan</h3><p>Menikmati suasana lingkungan yang tenang dan pengalaman berkunjung yang bermakna.</p></div>
+  <div class="highlight"><div class="symbol">✦</div><h3>Dokumentasi</h3><p>Mengabadikan pengalaman perjalanan melalui foto dan cerita kunjungan.</p></div>
+ </div>
+</section>
+
+<section class="gallery" id="gallery">
+ <div class="heading">
+  <div class="kicker">Visual memories</div>
+  <h2>Galeri Destinasi</h2>
+  <p class="subtitle">Lihat berbagai sudut destinasi melalui koleksi visual berikut.</p>
+ </div>
+ <div class="gallery-grid">
+  <img onclick="openImage(this)" src="https://img.cnt.traveloka.com/tvlk/blog/2025/01/shutterstock_1376591642.jpg?tr=q-70,c-at_max,w-1000,h-600" alt="Galeri 1">
+  <img onclick="openImage(this)" src="https://qoobah.co.id/wp-content/uploads/2022/07/sejarah-masjid-tiban-turen-malang-jual-kubah-masjid-malang-1-1.jpg" alt="Galeri 2">
+  <img onclick="openImage(this)" src="https://img.cnt.traveloka.com/tvlk/blog/2025/01/shutterstock_1682551753.jpg" alt="Galeri 3">
+  <img onclick="openImage(this)" src="https://cdn0-production-images-kly.akamaized.net/mhsWpx-vznGrXyE-_OooSUpH_Kw=/1200x675/smart/filters:quality(75):strip_icc():format(jpeg)/kly-media-production/medias/3911736/original/093089900_1642869868-Penampakan_Masjid_Tiban_yang_menjadi_salah_satu_objek_wisata_religi.jpg" alt="Galeri 4">
+ </div>
+</section>
+
+<section id="informasi">
+ <div class="heading">
+  <div class="kicker">Visitor information</div>
+  <h2>Informasi Pengunjung</h2>
+  <p class="subtitle">Informasi yang perlu diketahui sebelum merencanakan kunjungan.</p>
+ </div>
+ <div class="visitor-grid">
+  <div class="info-card"><div class="info-icon">◷</div><div><h3>Jam Kunjungan</h3><p>Masjid Tiban merupakan kawasan pesantren sekaligus destinasi wisata religi. Jam kunjungan wisatawan perlu dikonfirmasi kepada pengelola sebelum datang.</div></div>
+  <div class="info-card"><div class="info-icon">♧</div><div><h3>Tiket Masuk</h3><p>Pengunjung dapat menikmati kawasan masjid tanpa tiket masuk resmi yang terkonfirmasi. Siapkan uang untuk kebutuhan pribadi atau parkir jika berlaku.</div></div>
+  <div class="info-card"><div class="info-icon">⌂</div><div><h3>Fasilitas</h3><p>Tersedia area masjid, area untuk beribadah, serta kawasan kompleks pesantren. Fasilitas lainnya dapat dikonfirmasi langsung kepada pengelola.</p></div></div>
+  <div class="info-card"><div class="info-icon">♧</div><div><h3>Aturan Kunjungan</h3><p>Menjaga kebersihan, menghormati lingkungan, dan mengikuti ketentuan pengelola.</p></div></div>
+ </div>
+</section>
+
+<section class="map-section" id="lokasi">
+ <div class="heading">
+  <div class="kicker">Find the destination</div>
+  <h2>Lokasi Wisata</h2>
+  <p class="subtitle">Informasi alamat dan titik lokasi akan disesuaikan dengan destinasi sebenarnya.</p>
+ </div>
+ <div class="mapbox">
+  <div class="map-inner">
+   <div class="pin">⌖</div>
+   <h3>Masjid Tiban Turen</h3>
+   <p>Lokasi — alamat dan koordinat belum ditentukan. Peta akan diperbarui setelah lokasi destinasi ditetapkan.</p>
+  </div>
+ </div>
+</section>
+
+<section id="panduan">
+ <div class="guide-grid">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSl8oF7cICYmVL6iW3o6KORkaXuJHPBn76mb-u-42svOg&s=10" alt="Perjalanan wisata">
+  <div class="guide-content">
+   <div class="kicker">Travel guide</div>
+   <h2>Panduan Sebelum Berkunjung</h2>
+   <p>Persiapkan perjalanan dengan baik agar pengalaman berkunjung menjadi lebih nyaman dan menyenangkan.</p>
+   <div class="checklist">
+    <div><span>✓</span>Periksa jam operasional sebelum datang.</div>
+    <div><span>✓</span>Gunakan pakaian yang sopan dan nyaman.</div>
+    <div><span>✓</span>Jaga kebersihan area destinasi.</div>
+    <div><span>✓</span>Hormati tradisi dan aturan setempat.</div>
+    <div><span>✓</span>Siapkan perlengkapan pribadi yang diperlukan.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="testimonial">
+ <div class="kicker">Visitor experience</div>
+ <h2>Pengalaman Pengunjung</h2>
+ <div class="quote">"Saya merasa kagum saat melihat Masjid Tiban Turen yang memiliki bangunan megah, unik, dan indah. Mereka dapat menikmati keindahan arsitektur masjid sekaligus mengenal tempat tersebut. Kunjungan ini memberikan pengalaman yang menarik dan berkesan."</div>
+ <small>— Testimoni Pengunjung</small>
+</section>
+
+<section id="faq">
+ <div class="heading">
+  <div class="kicker">Frequently asked questions</div>
+  <h2>Pertanyaan Umum</h2>
+ </div>
+ <div class="faq-item">
+  <div class="faq-question" onclick="toggleFaq(this)">Di mana lokasi destinasi ini?<span class="plus">+</span></div>
+  <div class="faq-answer">Alamat Makam Sunan Aruna ada di Jl. KH. Wachid Hasyim, Gang Anggur No. 17, Desa Sananrejo, Kecamatan Turen, Kabupaten Malang, Jawa Timur 65175. Masjid ini berada di kompleks Pondok Pesantren Salafiyah Bihaaru Bahri Asali Fadlaailir Rahmah.</div>
+ </div>
+ <div class="faq-item">
+  <div class="faq-question" onclick="toggleFaq(this)">Apakah ada biaya tiket masuk?<span class="plus">+</span></div>
+  <div class="faq-answer">Informasi biaya masuk gratis tapi perlu dikonfirmasi kepada pengelola destinasi.</div>
+ </div>
+ <div class="faq-item">
+  <div class="faq-question" onclick="toggleFaq(this)">Apa saja yang dapat dilakukan pengunjung?<span class="plus">+</span></div>
+  <div class="faq-answer">Pengunjung dapat mengenal sejarah, mengamati arsitektur, mempelajari budaya, dan menikmati kawasan wisata.</div>
+ </div>
+ <div class="faq-item">
+  <div class="faq-question" onclick="toggleFaq(this)">Apakah tersedia fasilitas parkir?<span class="plus">+</span></div>
+  <div class="faq-answer">Ketersediaan fasilitas parkir perlu disesuaikan dengan informasi resmi lokasi.</div>
+ </div>
+</section>
+
+<section class="contact" id="kontak">
+ <div class="kicker">Get in touch</div>
+ <h2>Rencanakan Kunjunganmu</h2>
+ <p>Temukan informasi lebih lanjut mengenai destinasi dan persiapkan perjalanan yang penuh makna.</p>
+ <a class="btn" href="mailto:info@religitrip.com">Hubungi Pengelola ↗</a>
+</section>
+
+<footer>
+ <div class="footer-row">
+  <div>
+   <div class="logo" style="color:white">Wisata<span>Malang.</span></div>
+   <p>Explore the Journey, Discover the Meaning.<br>Platform informasi wisata religi dan sejarah.</p>
+  </div>
+  <div><h4>Quick Links</h4><p><a href="#about">Tentang Destinasi</a><br><a href="#sejarah">Sejarah</a><br><a href="#gallery">Galeri</a></p></div>
+  <div><h4>Explore</h4><p><a href="#informasi">Informasi Wisata</a><br><a href="#panduan">Panduan Kunjungan</a><br><a href="#faq">FAQ</a></p></div>
+ </div>
+ <div class="copyright">© 2026 WisataMalang. All Rights Reserved. | Website Demo</div>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeImage()">
+ <button aria-label="Tutup">×</button>
+ <img id="lightboxImage" src="" alt="Foto destinasi">
+</div>
+
+<script>
+function toggleFaq(element){
+ element.parentElement.classList.toggle('active');
+}
+function openImage(image){
+ document.getElementById('lightboxImage').src=image.src;
+ document.getElementById('lightbox').classList.add('show');
+}
+function closeImage(){
+ document.getElementById('lightbox').classList.remove('show');
+}
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape')closeImage();
+});
+document.querySelectorAll('.navlinks a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  document.getElementById('navlinks').classList.remove('open');
+ });
+});
+</script>
+</body>
+</html>
